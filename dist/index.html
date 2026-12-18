@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PayBayGo | Smart parking and automatic payments</title>
+  <meta name="description" content="Find parking, use a digital pass or pay automatically with your PayBayGo wallet at participating locations. Explore parking solutions for drivers and operators.">
+  <meta name="theme-color" content="#144dec">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/coupe.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+  <script defer src="three.js"></script>
+  <script defer src="city.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4.9a1 1 0 0 1 1.5-.86l12 7.1a1 1 0 0 1 0 1.72l-12 7.1a1 1 0 0 1-1.5-.86Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5zM15 8.5a5 5 0 0 1 0 7M18 5a9 9 0 0 1 0 14"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1 .1 6M4 4v5h5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M3 12h18M7.5 8.5h9m-9 7h9"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.3-7.5 12-7.5 12S4.5 15.3 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5M21 12h-4a2 2 0 0 0 0 4h4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="mouse" viewBox="0 0 24 32"><rect x="2.5" y="1.5" width="19" height="29" rx="9.5"/><path d="M12 8v6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+  <symbol id="logo" viewBox="0 0 44 44"><path d="M0 0H44L30.5 28.8H15.7L0 44V33.2L12.9 20H25L30.2 8.8H8.8V19.5L0 27.9Z" fill="currentColor"/><path fill="currentColor" opacity=".82" d="M44 8.3V44H5L17.1 32.3H32.7Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="header">
+  <div class="wrap head-inner">
+    <a href="#overview" class="brand" aria-label="PayBayGo home"><img alt="PayBayGo" src="assets/brand.svg" width="214" height="44"></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+    <nav aria-label="Main" id="navigation">
+      <a href="#overview" aria-current="location">Home</a>
+      <a href="#vision">Our Vision</a>
+      <a href="#products">Our Products</a>
+      <a href="#how-it-works">How PayBayGo Works</a>
+      <a href="#about">About</a>
+      <a href="#contact-us" class="header-contact">Contact Us</a>
+      <a class="header-partner" href="#partners">Partner With Us</a>
+      <button class="header-app" data-open="download-app">Get the App</button>
+    </nav>
+  </div>
+</header>
+<div class="menu-shade" aria-hidden="true"></div>
+<main id="main">
+  <section id="overview" class="hero" aria-label="PayBayGo overview">
+    <div class="asphalt" aria-hidden="true"></div>
+    <div class="lot" aria-hidden="true"><div class="lot-inner">
+      <div class="paint"><div class="bay-lines"><svg viewBox="0 0 44 44"><use href="#logo"/></svg><div class="bay-code">B07</div></div>
+        <div class="hatching"></div>
+      </div>
+      <div class="ride">
+        <div class="chassis">
+          <div class="headlight left"></div><div class="headlight right"></div>
+          <img class="coupe" src="assets/coupe.webp" fetchpriority="high" width="1024" height="1536" alt="">
+          <div class="tail"></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="wrap hero-body">
+      <div class="hero-copy">
+        <h1>Drive in.<br>Park smart.</h1>
+        <p>Find your spot, skip the paper ticket and pay automatically as you drive out.</p>
+        <div class="actions">
+          <button class="btn install" data-open="download-app"><svg class="icon"><use href="#download"/></svg>Get the app</button>
+          <button class="btn watch" data-open="demo"><span><svg class="icon play-icon"><use href="#play"/></svg></span>Watch demo</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-foot wrap">
+      <a href="#vision" class="scroll-cue"><svg class="icon"><use href="#mouse"/></svg><span>Scroll to explore</span></a>
+      <button class="light-control" aria-label="Night lighting" aria-pressed="false" title="Switch between day and night">
+        <svg viewBox="0 0 24 24" class="icon sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20m0-16-1.6 1.6M5.6 18.4 4 20"/></svg>
+        <svg viewBox="0 0 24 24" class="icon moon"><path d="M20.8 14.1A9.3 9.3 0 019.9 3.2 9 9 0 1020.8 14.1Z"/></svg>
+      </button>
+    </div>
+  </section>
+  <section id="vision" class="vision" aria-labelledby="vision-title">
+    <div class="wrap vision-layout">
+      <h2 id="vision-title" class="kicker"><i></i>Our Vision</h2>
+      <div>
+        <p class="vision-statement">Know where to park before you leave home. <span>Drive out without stopping to pay.</span></p>
+        <p>PayBayGo connects the gate to your phone. Drivers can check what they spent on each visit. Operators see entries, exits and payments as they happen. We’re building the same tools for fleets and cab rosters.</p>
+      </div>
+    </div>
+    <div class="reel" id="principle-reel">
+      <div class="reel-stage">
+      <div class="wrap principles">
+      <div class="principles-image" aria-hidden="true"></div><div class="principles-list">
+      <article>
+        <img src="assets/smart.webp" loading="lazy" alt="Automatic barriers at a car park entrance">
+        <h3><button type="button" aria-pressed="true">Smart</button></h3>
+        <p>Recognise registered vehicles at the gate and track parking activity as it happens.</p>
+      </article>
+      <article>
+        <img src="assets/seamless.webp" loading="lazy" alt="Driver checking a parking app on a phone">
+        <h3><button type="button" aria-pressed="false">Seamless</button></h3>
+        <p>Find a bay, drive in and pay on exit without keeping a paper ticket.</p>
+      </article>
+      <article>
+        <img src="assets/secure.webp" loading="lazy" alt="Security camera overlooking parking bays">
+        <h3><button type="button" aria-pressed="false">Secure</button></h3>
+        <p>Verify your vehicle and use a secure digital wallet to pay for parking.</p>
+      </article>
+    </div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="welcome">
+    <div class="wrap welcome-inner">
+      <div>
+        <strong>Smart parking infrastructure</strong>
+        <p>Instant vehicle recognition opens the gate on entry and exit. Pay digitally with no hidden charges.</p>
+      </div>
+      <div class="welcome-links">
+        <a class="text-action" href="#partners">Get started</a>
+        <a class="text-action" href="#email-form" data-topic="operations">Contact sales</a>
+        <a class="text-action" href="#how-it-works">How PayBayGo Works</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="products" id="products" aria-labelledby="products-title">
+    <div class="reel" id="product-reel">
+      <div class="reel-stage">
+      <div class="wrap products-layout">
+      <div class="catalog">
+        <div class="kicker"><i></i>Our Products</div>
+        <h2 id="products-title">One visit or every day?</h2>
+        <div class="catalog-items">
+          <article class="product selected">
+            <h3><button aria-controls="park" aria-expanded="true"><span><span class="product-prefix">PayBayGo </span><strong>Park</strong></span><svg class="icon"><use href="#plus"/></svg></button></h3>
+            <div class="product-info" id="park"><div><p>Pay for each visit from your PayBayGo wallet. Park collects the fee automatically when you leave, records the transaction for the operator and keeps your receipt in the app.</p><button data-open="download-app" class="text-action">Get the app</button></div></div>
+          </article>
+          <article class="product">
+            <h3><button aria-controls="pass" aria-expanded="false"><span><span class="product-prefix">PayBayGo </span><strong>Pass</strong></span><svg class="icon"><use href="#plus"/></svg></button></h3>
+            <div class="product-info" id="pass" inert><div><p>Reserve a secure spot for your daily commute or a longer stay. Compare the weekly and monthly subscriptions available at your car park, choose one that fits your budget and use the same pass on each visit.</p><button data-open="download-app" class="text-action">Explore passes in the app</button></div></div>
+          </article>
+          <article class="product">
+            <h3><button aria-controls="fleet" aria-expanded="false"><span><span class="product-prefix">PayBayGo </span><strong>Fleet</strong></span><small>Coming soon</small><svg class="icon"><use href="#plus"/></svg></button></h3>
+            <div class="product-info" id="fleet" inert><div><span class="mobile-status">Coming soon</span><p>Manage parking for a team of drivers? Tell us about your vehicles, regular routes and cab rosters as we prepare Fleet.</p><a href="#email-form" data-topic="fleet" class="text-action">Ask about Fleet</a></div></div>
+          </article>
+          <article class="product">
+            <h3><button aria-controls="valet" aria-expanded="false"><span><span class="product-prefix">PayBayGo </span><strong>Valet</strong></span><small>Coming soon</small><svg class="icon"><use href="#plus"/></svg></button></h3>
+            <div class="product-info" id="valet" inert><div><span class="mobile-status">Coming soon</span><p>Run valet parking at a hotel, venue or event? Speak to the team about your operation and the upcoming Valet service.</p><a href="#email-form" data-topic="valet" class="text-action">Ask about Valet</a></div></div>
+          </article>
+        </div>
+      </div>
+      <div class="showcase" data-item="0" aria-hidden="true">
+        <div class="art phone-art"><div class="turntable">
+          <div class="phone">
+            <div class="screen">
+              <div class="earpiece"></div>
+              <img src="assets/brand.svg" width="214" height="44" alt="">
+              <div class="phone-picture"><img src="assets/garage.webp" loading="lazy" alt=""></div>
+              <div class="receipt">
+                <svg class="icon"><use href="#tick"/></svg>
+                <span>PayBayGo Wallet</span>
+                <strong>₹500</strong>
+                <p>Available parking balance</p>
+                <div class="receipt-line">Starting balance <b>₹0</b></div>
+                <div class="receipt-line">Razorpay top-up <b>+₹500</b></div>
+              </div>
+              <i></i>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="art pass-art"><div class="turntable">
+          <div class="pass-card">
+            <img alt="" src="assets/brand.svg">
+            <svg class="security"><use href="#logo"/></svg>
+            <div><span>Monthly</span><b>Parking Pass</b></div>
+            <div class="barcode"></div>
+          </div>
+        </div>
+        </div>
+        <div class="art fleet-art"><svg class="photo-mark" viewBox="0 0 44 44"><use href="#logo"/></svg><img loading="lazy" src="assets/fleet.webp" alt=""></div>
+        <div class="art valet-art"><svg class="photo-mark" viewBox="0 0 44 44"><use href="#logo"/></svg><img loading="lazy" src="assets/valet.webp" alt=""></div>
+        <span class="art-note">Illustrative preview</span>
+      </div>
+    </div>
+      </div>
+    </div>
+    <ul class="wrap capabilities" aria-label="Smart parking features">
+      <li><svg class="icon"><use href="#wallet"/></svg>Automatic fee collection</li>
+      <li><svg class="icon"><use href="#scan"/></svg>Real-time parking insights</li>
+      <li><svg class="icon"><use href="#tick"/></svg>Flexible subscriptions</li>
+      <li><svg class="icon"><use href="#pin"/></svg>Advance reservations</li>
+    </ul>
+  </section>
+
+  <section class="journey" id="how-it-works" aria-labelledby="journey-title">
+    <div class="city-stage">
+      <div id="district" aria-hidden="true">
+        <canvas id="city"></canvas>
+        <div id="city-alt">
+          <img class="visible" src="assets/gate.webp" alt="" loading="lazy">
+          <img src="assets/bay.webp" alt="" loading="lazy">
+          <img src="assets/garage.webp" alt="" loading="lazy">
+        </div>
+      </div>
+      <div class="wrap story-wrap">
+        <div class="story">
+          <div class="kicker"><i></i>How PayBayGo Works</div>
+          <h2 id="journey-title">From sign-up<br> to exit.</h2>
+          <div class="steps" aria-label="Steps to use PayBayGo">
+            <div class="step chosen">
+              <button aria-expanded="true" aria-controls="register"><svg class="icon"><use href="#scan"/></svg>Register your vehicle</button>
+              <div id="register"><p>Download PayBayGo and sign in with your mobile number and one-time password (OTP). Enter your vehicle details, then verify your account and vehicle.</p></div>
+            </div>
+            <div class="step">
+              <button aria-expanded="false" aria-controls="find"><svg class="icon"><use href="#pin"/></svg>Choose a spot</button>
+              <div id="find" aria-hidden="true"><p>Look for nearby car parks and compare hourly, weekly or monthly plans. Choose a location, select or book a space and get directions to the entrance.</p></div>
+            </div>
+            <div class="step">
+              <button aria-expanded="false" aria-controls="pay"><svg class="icon"><use href="#wallet"/></svg>Pay on the way out</button>
+              <div id="pay" aria-hidden="true"><p>Top up your prepaid PayBayGo wallet through Razorpay. Add ₹500 to an empty wallet and you have ₹500 for parking. The fee comes out on exit and your receipt stays in the app.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap about-layout">
+      <div>
+        <div class="kicker"><i></i>About</div>
+        <h2 id="about-title">The people behind PayBayGo.</h2>
+      </div>
+      <div>
+        <p>PayBayGo is an urban mobility platform from RIM Solutions Private Limited in Bangalore. Drivers use a digital wallet to pay for visits and review their spending. Businesses can track collections and manage parking expenses in one place.</p>
+        <p>Our team connects the equipment at the gate with software that handles payments and records each visit. We’re also developing tools to help businesses manage fleets and plan driver rosters.</p>
+        <a class="text-action" href="#partners">Explore parking partnerships</a>
+      </div>
+    </div>
+    <div class="wrap team">
+      <div class="team-image"><img src="assets/about.webp" loading="lazy" alt="Illustration of a PayBayGo entrance recognising a registered car"></div>
+      <div>
+        <h3>Meet the team</h3>
+        <dl>
+          <div><dt>Mohammed Imran <span>Founder</span></dt><dd>Sets the vision and strategy for PayBayGo’s urban mobility SaaS platform.</dd></div>
+          <div><dt>Richard <span>Co-founder</span></dt><dd>Leads day-to-day delivery, product growth and customer success as PayBayGo expands.</dd></div>
+          <div><dt>Raghavendra <span>Head of Engineering</span></dt><dd>Leads the engineering team building reliable systems that can serve more parking sites.</dd></div>
+          <div><dt>Kiran Kumar <span>Lead of DevOps</span></dt><dd>Manages continuous integration, software deployments and infrastructure reliability.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap community">
+      <p>Join the PayBayGo parking community in <strong>Bangalore</strong> and <strong>Chennai.</strong></p>
+      <button class="btn btn-blue" data-open="download-app"><svg class="icon"><use href="#download"/></svg>Get the app</button>
+    </div>
+  </section>
+
+  <section id="partners" class="partners" aria-labelledby="partners-title">
+    <img class="architecture" loading="lazy" alt="Illuminated multi-storey parking garage at dusk" src="assets/partner.webp" width="1774" height="887">
+    <div class="wrap">
+      <div class="partner-intro">
+        <div class="kicker" id="partner"><i></i>Partner with us</div>
+        <h2 id="partners-title">Put your space<br>to work.</h2>
+        <p>List unused parking bays with PayBayGo Pass or switch your existing car park to ticketless payments.</p>
+        <div class="partner-choice">
+          <a class="btn btn-blue" href="#email-form" data-topic="listing">List your space</a>
+          <a class="btn btn-glass" href="#email-form" data-topic="operations">Talk to sales</a>
+        </div>
+      </div>
+      <div class="benefits">
+        <div><h3>Zero sign-up fee</h3><p>Get started with a plug-and-play setup. Pay only a commission on each successful car or bike transaction.</p></div>
+        <div><h3>Live collections</h3><p>Track every transaction and your balance in real time. Merchants and customers can reach support 24/7.</p></div>
+        <div><h3>Same-day settlements</h3><p>Same-day payouts are available, subject to verification, the settlement cycle and any holds. <a href="https://www.paybaygo.com/payment-policy" target="_blank" rel="noopener">Payment policy</a></p></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap partner-paths">
+    <article>
+      <div class="kicker"><i></i>PayBayGo Pass</div>
+      <h3>Earn from unused space.</h3>
+      <p>Turn a spare bay, garage, parking lot or warehouse into a source of regular income.</p>
+      <ul>
+        <li>Sign up and list a single bay, an entire floor or a whole facility.</li>
+        <li>Connect with nearby drivers, businesses and fleet managers looking for secure parking.</li>
+        <li>Manage your listing and earnings on a secure platform with help available around the clock.</li>
+      </ul>
+      <a class="text-action" href="#email-form" data-topic="listing">List your space</a>
+    </article>
+    <article>
+      <div class="kicker"><i></i>Smart operations</div>
+      <h3>Automate fee collection.</h3>
+      <p>Run cashless, ticketless parking at a mall, event or commercial property.</p>
+      <ul>
+        <li>Collect fees digitally to cut down on manual errors and speed up the exit queue.</li>
+        <li>Use PayBayGo analytics to review activity and improve how each site runs.</li>
+        <li>Expand across locations with 24/7 support for operators and drivers.</li>
+      </ul>
+      <a class="text-action" href="#email-form" data-topic="operations">Start seamless parking</a>
+    </article>
+  </div>
+  <section class="faq" id="questions" aria-labelledby="faq-title">
+    <div class="wrap faq-inner">
+      <div>
+        <div class="kicker"><i></i>Support</div>
+        <h2 id="faq-title">Questions?</h2>
+        <a class="text-action" href="#contact-us">Contact the team</a>
+      </div>
+      <div class="answers">
+        <details><summary>Where can I use PayBayGo?<svg class="icon"><use href="#plus"/></svg></summary><p>Open the app and look for participating parking locations near your destination. Select a location to check its plans and get directions.</p></details>
+        <details><summary>How do I pay for parking?<svg class="icon"><use href="#plus"/></svg></summary><p>Use Razorpay in the app to add money to your PayBayGo wallet. This is a closed-loop wallet, so the balance is for services within PayBayGo. At participating car parks the fee is deducted when you drive out. See the <a href="https://www.paybaygo.com/payment-policy" target="_blank" rel="noopener">payment policy</a> for top-ups and refunds.</p></details>
+        <details><summary>Can I get a pass for my daily commute?<svg class="icon"><use href="#plus"/></svg></summary><p>Yes. Look for PayBayGo Pass at your regular car park. Choose a plan for that location and check its validity and price in the app before purchasing.</p></details>
+        <details><summary>How can I cancel a reservation?<svg class="icon"><use href="#plus"/></svg></summary><p>Open the booking details in the app to cancel. Check the location’s terms first, since the operator’s rules and the time left before your booking affect your refund. Read the <a href="https://www.paybaygo.com/parking-space-cancellation-policy" target="_blank" rel="noopener">parking space cancellation policy</a> for details.</p></details>
+        <details><summary>How do I list parking spaces?<svg class="icon"><use href="#plus"/></svg></summary><p>Send the partnerships team your location, the number of spaces and when they're available. You can list a single space, a floor or a whole facility.</p><a class="text-action" href="#email-form" data-topic="listing">Contact partnerships</a></details>
+        <details><summary>Can I connect my parking dashboard?<svg class="icon"><use href="#plus"/></svg></summary><p>Contact the team about API integration for real-time parking analysis. Include the dashboard you use and the information you need.</p><a class="text-action" href="#email-form" data-topic="api">Ask about API integration</a></details>
+      </div>
+    </div>
+  </section>
+  <section id="contact-us" class="contact-us" aria-labelledby="contact-us-title">
+    <div class="wrap contact-layout">
+      <div class="contact-info" id="contact">
+        <div class="kicker"><i></i>Contact Us</div>
+        <h2 id="contact-us-title">Talk to the team.</h2>
+        <p>Get help with the app, list a parking space or connect your dashboard to PayBayGo.</p>
+        <div class="contact-channel">
+          <h3>Customer support</h3>
+          <a href="tel:+919071137979">+91 90711 37979</a>
+          <a href="mailto:support@paybaygo.com">support@paybaygo.com</a>
+          <a class="chat" href="https://wa.me/919071150404?text=Hi%20PayBayGo%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener">WhatsApp <span>+91 90711 50404</span></a>
+        </div>
+        <div class="contact-channel">
+          <h3>Parking partnerships</h3>
+          <a href="mailto:Onboarding.partners@paybaygo.com">Onboarding.partners@paybaygo.com</a>
+        </div>
+        <div class="contact-channel">
+          <h3>Office address</h3>
+          <address>47, Kumara Krupa Towers, 2nd Cross, 1st Block, Dr Kumars Layout, Nagayanapalya, Maruthisevanagar, Bangalore – 560033</address>
+        </div>
+      </div>
+      <form id="email-form" tabindex="-1" class="panel" method="post" aria-labelledby="form-title">
+        <div class="ticket-head"><h3 id="form-title">Send a message</h3><img src="assets/mark.svg" width="36" height="36" alt=""></div>
+        <p class="form-alt">Prepare an email here or <a href="https://www.paybaygo.com/#contact" target="_blank" rel="noopener">use PayBayGo’s online form</a>.</p>
+        <label>Name <span aria-hidden="true">*</span><input name="fromName" autocomplete="name" maxlength="80" placeholder="Full name" required></label>
+        <div class="form-pair">
+          <label>Email <span aria-hidden="true">*</span><input type="email" name="fromEmail" autocomplete="email" maxlength="200" placeholder="you@example.com" required></label>
+          <label>Mobile Number <span aria-hidden="true">*</span><input type="tel" name="mobile" autocomplete="tel" inputmode="tel" maxlength="23" placeholder="+91 00000 00000" required></label>
+        </div>
+        <label>Choose Subject <span aria-hidden="true">*</span>
+          <span class="select-wrap">
+            <select name="topic" required aria-describedby="topic-detail">
+              <option value="general">General Query</option>
+              <option value="api">API Integration</option>
+              <option value="operations">Automated parking solutions</option>
+              <option value="listing">List Your Space For Parking</option>
+              <option value="fleet">PayBayGo Fleet</option>
+              <option value="valet">PayBayGo Valet</option>
+            </select>
+            <svg class="icon"><use href="#chevron"/></svg>
+          </span>
+        </label>
+        <p id="topic-detail" aria-live="polite">For help with your account, parking or payments.</p>
+        <label>Message <span aria-hidden="true">*</span><textarea name="body" maxlength="900" rows="4" placeholder="How can we help?" required></textarea></label>
+        <div class="draft-controls"><button class="btn btn-blue" type="submit" disabled>Open email app</button><button type="button" id="copy-draft" class="text-action" disabled>Copy details</button></div>
+        <p class="hint" role="status">Review and send the message in your email app.</p>
+        <p class="recipient">To <a id="mail-link" href="mailto:support@paybaygo.com">support@paybaygo.com</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer id="site-footer">
+  <div class="footer-hero">
+    <div class="wrap">
+      <div class="footer-bay" aria-hidden="true">
+        <div class="bay-paint"><span>B07</span><svg viewBox="0 0 44 44"><use href="#logo"/></svg></div>
+        <img loading="lazy" decoding="async" alt="" src="assets/coupe.webp" width="1024" height="1536">
+      </div>
+      <div class="footer-brand">
+        <a href="#overview"><img alt="PayBayGo home" src="assets/brand.svg" width="214" height="44"></a>
+        <p>Smart parking for modern cities.</p>
+        <div class="stores" role="group" aria-label="Download the PayBayGo app"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-body">
+    <div class="directory">
+      <div>
+        <h3>Explore</h3>
+        <a href="#overview">Home</a>
+        <a href="#vision">Our vision</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#about">About us</a>
+      </div>
+      <div>
+        <h3><a href="#products">Our products</a></h3>
+        <a href="#products" data-product="park">PayBayGo Park</a>
+        <a href="#products" data-product="pass">PayBayGo Pass</a>
+        <a href="#products" data-product="fleet">PayBayGo Fleet</a>
+        <a href="#products" data-product="valet">PayBayGo Valet</a>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <a href="#contact-us">Contact us</a>
+        <a href="#partners">Partner with us</a>
+        <a href="#questions">FAQs</a>
+        <a href="https://wa.me/919071150404?text=Hi%20PayBayGo%2C%20I%20have%20an%20inquiry." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div>
+        <h3>Policies</h3>
+        <a href="https://www.paybaygo.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+        <a href="https://www.paybaygo.com/terms-and-conditions" target="_blank" rel="noopener" aria-label="Terms and conditions"><span>Terms<span class="long-label"> and conditions</span></span></a>
+        <a href="https://www.paybaygo.com/payment-policy" target="_blank" rel="noopener">Payment policy</a>
+        <a href="https://www.paybaygo.com/parking-space-cancellation-policy" target="_blank" rel="noopener" aria-label="Parking space cancellation policy">Cancellations</a>
+      </div>
+    </div>
+    <div class="direct-links">
+      <a href="tel:+919071137979"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.8 3H5a2 2 0 0 0-2 2c.6 8.4 7.6 15.4 16 16a2 2 0 0 0 2-2v-2.8a1 1 0 0 0-.7-1l-4-1.4a1 1 0 0 0-1 .25L13.5 16A14 14 0 0 1 8 10.5l1.95-1.8a1 1 0 0 0 .25-1l-1.4-4a1 1 0 0 0-1-.7Z"/></svg><span>+91 90711 37979</span></a>
+      <a href="mailto:support@paybaygo.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>support@paybaygo.com</span></a>
+      <a href="mailto:Onboarding.partners@paybaygo.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M2 12q10 4 20 0M12 13v3"/></svg><span>Onboarding.partners@paybaygo.com</span></a>
+    </div>
+    <div class="footer-bottom">
+      <div class="networks" role="group" aria-label="Social profiles">
+        <a href="https://www.instagram.com/paybaygo/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.8" r="1.14" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://x.com/paybaygo" target="_blank" rel="noopener" aria-label="X"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 3h6.4l4.76 6.35L18.55 3h2.28l-6.62 7.77L22 21h-6.34l-5.18-6.79L4.67 21H2.4l7-8.22L2 3zm3.36 1.64 11.1 14.72h2.19L7.55 4.64Z" fill-rule="evenodd"/></svg></a>
+        <a href="https://www.linkedin.com/company/paybaygo/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M3 8.4h3.8V21H3Zm1.9-6A2.23 2.23 0 1 1 4.9 6.86 2.23 2.23 0 0 1 4.9 2.4ZM9.4 8.4H13v1.72h.05c.5-.95 1.75-2.07 3.73-2.07 4 0 4.74 2.65 4.74 6.1V21h-3.81v-6.12c0-1.46-.03-3.43-2.13-3.43-2.13 0-2.36 1.62-2.36 3.31V21H9.4Z"/></svg></a>
+        <a href="https://www.facebook.com/share/19MieWAtZX/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .28-1.8 1.8-1.8h2V2.35C17.35 2.28 16.17 2.1 14.8 2 11.85 2 10 3.9 10 7.1v2.4H7V13h3v9Z"/></svg></a>
+      </div>
+      <a class="top-link" href="#overview">Back to top</a>
+      <p>© 2026 PayBayGo · RIM Solutions Private Limited.<br> All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<dialog id="download-app" class="panel" aria-labelledby="download-title">
+  <button class="round dismiss" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+  <img alt="PayBayGo" class="dialog-brand" src="assets/brand.svg" width="214" height="44">
+  <h2 id="download-title">Get the app.</h2>
+  <p>Choose your app store. Once you’ve installed PayBayGo, sign in with your phone number and add your vehicle.</p>
+  <div class="stores">
+    <a href="https://apps.apple.com/in/app/paybaygo-smart-parking/id6786230171" target="_blank" rel="noopener" aria-label="Download PayBayGo on the App Store"><img src="assets/apple.webp" alt="Download on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.rimsolutions.paybaygo" target="_blank" rel="noopener" aria-label="Get PayBayGo on Google Play"><img src="assets/google.webp" alt="Get it on Google Play"></a>
+  </div>
+</dialog>
+
+<dialog id="demo" aria-label="How PayBayGo works" aria-describedby="demo-summary">
+  <div class="film">
+    <div class="film-screen">
+      <video id="trip" src="assets/journey.mp4" poster="assets/journey.webp" width="1280" height="720" preload="none" playsinline muted aria-label="A silver coupé parks and pays with PayBayGo" aria-describedby="demo-summary"></video>
+      <p class="sr" id="demo-summary">A registered car approaches a PayBayGo entrance. The system recognises the vehicle and opens the barrier. The driver parks in bay B07 for an hour. At the exit, a sample ₹40 fee is deducted automatically, leaving ₹460 in the wallet. The barrier opens and the car drives away. The soundtrack contains music, engine sounds and confirmation tones. Use the left and right arrow keys to step through individual frames.</p>
+      <button class="round dismiss" aria-label="Close demo"><svg class="icon"><use href="#close"/></svg></button>
+      <div class="film-error" role="alert" hidden>Playback is unavailable. <button type="button" id="retry-trip">Try again</button></div>
+    </div>
+    <div class="film-console">
+      <div class="film-caption">
+        <img src="assets/mark.svg" width="20" height="20" alt="">
+        <p id="trip-caption">Drive up to a participating PayBayGo gate.</p>
+        <span class="film-hint"><svg class="icon"><use href="#mouse"/></svg><span>Scroll to scrub</span></span>
+      </div>
+      <div class="film-seek">
+        <div class="rail" aria-hidden="true"><i></i></div>
+        <input id="scrubber" aria-label="Demo timeline" aria-valuetext="Frame 1 of 672" type="range" min="0" max="671" value="0" step="1">
+      </div>
+      <div class="film-controls">
+        <div class="film-transport">
+          <button class="movie-action" id="toggle-play" aria-label="Play demo" autofocus><svg class="icon"><use href="#play"/></svg></button>
+          <button class="movie-action" id="toggle-audio" aria-label="Unmute demo"><svg class="icon"><use href="#muted"/></svg></button>
+          <span class="film-time" aria-hidden="true"><span id="time-now">00:00</span><span> / 00:28</span></span>
+        </div>
+        <div class="chapters" role="group" aria-label="Jump to a chapter">
+          <button type="button" data-frame="0" aria-current="step">Arrival</button>
+          <button type="button" data-frame="87">Check-in</button>
+          <button type="button" data-frame="186">Parking</button>
+          <button type="button" data-frame="396">Payment</button>
+          <button type="button" data-frame="525">Exit</button>
+        </div>
+        <div class="film-tools">
+          <span id="frame-count" aria-hidden="true">001 / 672</span>
+          <button class="movie-action" id="expand-trip" aria-label="Enter fullscreen" hidden><svg class="icon"><use href="#expand"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

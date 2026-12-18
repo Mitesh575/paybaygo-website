@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 44" fill="#fff">
+  <defs>
+    <linearGradient id="blue" x1=".1" y1="0" x2=".82" y2="1">
+      <stop stop-color="#619aff"/><stop offset=".4" stop-color="#396aff"/><stop offset="1" stop-color="#1840f5"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#blue)" d="M0 0H44L30.5 28.8H15.7L0 44V33.2L12.9 20H25L30.2 8.8H8.8V19.5L0 27.9Z"/>
+  <path fill="#3057e7" d="M44 8.3V44H5L17.1 32.3H32.7Z"/>
+  <g transform="translate(55 8.3) scale(.139)">
+    <path fill-rule="evenodd" d="M0 39H59C99 39 120 60 120 90S99 141 59 141H38V197H0ZM38 70V110H58C73 110 81 103 81 90S73 70 58 70Z"/>
+    <path id="a" d="M100 197L157 39H202L258 197H217L179 80L141 197Z"/>
+    <path id="y" d="M231 39H274L306 105L337 39H379L324 144V197H286V144Z"/>
+    <path fill-rule="evenodd" d="M387 39H455C488 39 507 56 507 81C507 99 497 112 480 117C500 121 512 134 512 155C512 181 491 197 459 197H387ZM425 70V102H449C462 102 469 96 469 86C469 76 461 70 448 70ZM425 131V166H453C467 166 474 159 474 149C474 137 466 131 452 131Z"/>
+    <use href="#a" x="409"/><use href="#y" x="379"/>
+    <path d="M931 64H879Q866 44 842 44C811 44 790 66 790 99S810 155 844 155Q881 155 892 122H832V87H934V120C925 164 893 198 841 198C783 198 742 157 742 99C742 41 783 0 841 0Q916 0 931 64Z"/>
+    <path fill-rule="evenodd" d="M1043 0C1100 0 1142 42 1142 99S1100 198 1043 198S944 156 944 99S986 0 1043 0ZM1043 44C1013 44 992 66 992 99S1013 155 1043 155S1094 132 1094 99S1073 44 1043 44Z"/>
+  </g>
+</svg>
